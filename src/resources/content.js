@@ -150,7 +150,7 @@ const about = {
     display: true,
     items: [
       {
-        value: "189",
+        value: "197",
         label: "Citations",
       },
       {
