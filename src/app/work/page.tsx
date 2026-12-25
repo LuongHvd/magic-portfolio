@@ -11,7 +11,7 @@ export default function Work() {
       title={work.label}
       description={work.description}
       publications={getPublications()}
-      topicGroups={work.topicGroups}
+      topics={work.topics}
     />
   );
 }

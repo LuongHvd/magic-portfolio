@@ -83,19 +83,11 @@
 /* Latest publications */
 
 .topics {
-  margin-top: 1.25rem;
-  font-size: 0.9375rem;
-}
-
-.topics h3 {
-  font-size: inherit;
-  font-weight: 600;
-}
-
-.topics ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
 }
 
 .topics a {
@@ -111,7 +103,7 @@
 }
 
 @media (min-width: 60rem) {
-  .topics ul {
+  .topics {
     display: block;
   }
 }

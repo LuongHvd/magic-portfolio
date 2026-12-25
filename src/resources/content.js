@@ -285,26 +285,19 @@ const work = {
   description: `List of research papers and conference publications by ${person.name}`,
   // Labels used to filter the papers. A paper can carry any number of them,
   // listed in the "topics" field of its .mdx file.
-  topicGroups: [
-    {
-      label: "Methods",
-      topics: [
-        { id: "optimization", label: "Optimization" },
-        { id: "evolutionary", label: "Evolutionary computation" },
-        { id: "multi-objective", label: "Multi-objective" },
-        { id: "multitask", label: "Multitask & transfer" },
-        { id: "exact", label: "Exact & graph algorithms" },
-        { id: "learning", label: "Machine learning" },
-      ],
-    },
-    {
-      label: "Applications",
-      topics: [
-        { id: "networks", label: "Wireless & IoT networks" },
-        { id: "robotics", label: "Robotics & logistics" },
-        { id: "health", label: "Health & molecules" },
-      ],
-    },
+  topics: [
+    { id: "optimization", label: "Optimization" },
+    { id: "evolutionary", label: "Evolutionary computation" },
+    { id: "multi-objective", label: "Multi-objective" },
+    { id: "multitask", label: "Multitask & transfer" },
+    { id: "exact", label: "Exact & graph algorithms" },
+    { id: "learning", label: "Machine learning" },
+    { id: "large-language-models", label: "Large language models" },
+    { id: "computer-vision", label: "Computer vision" },
+    { id: "networks", label: "Wireless & IoT networks" },
+    { id: "robotics", label: "Robotics & logistics" },
+    { id: "health", label: "Health & molecules" },
+    { id: "software-engineering", label: "Software engineering" },
   ],
 };
 

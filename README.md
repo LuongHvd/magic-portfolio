@@ -44,10 +44,10 @@ The page sorts papers by `publishedAt` and groups them by year.
 | Field | Values |
 | --- | --- |
 | `type` | `journal` or `conference` |
-| `topics` | Any number of labels. Methods: `optimization`, `evolutionary`, `multi-objective`, `multitask`, `exact`, `learning`. Applications: `networks`, `robotics`, `health` |
+| `topics` | Any number of these, spelled exactly like this: `optimization`, `evolutionary`, `multi-objective`, `multitask`, `exact`, `learning`, `large-language-models`, `computer-vision`, `networks`, `robotics`, `health`, `software-engineering` |
 | `rank`, `impactFactor`, `format`, `award` | Optional, for example `Q1`, `8.0`, `Full paper`, `Best Paper Award nominee` |
 
-To add or rename a label, edit `work.topicGroups` in `content.js`.
+To add or rename a label, edit `work.topics` in `content.js`.
 
 `type` and `venue` fall back to the `.bib` file when they are left out.
 

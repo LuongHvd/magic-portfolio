@@ -23,7 +23,7 @@ export type Publication = {
   rank: string;
   format: string;
   award: string;
-  /** In the order of `work.topicGroups`: methods first, then applications. */
+  /** In the order of `work.topics`. */
   topics: Topic[];
   bibtex: string;
 };
@@ -38,8 +38,6 @@ export type Book = {
   publishedAt: string;
   year: string;
 };
-
-const allTopics: Topic[] = work.topicGroups.flatMap((group) => group.topics);
 
 function readDir(dir: string) {
   return fs
@@ -83,7 +81,7 @@ function toPublication({ slug, data }: ReturnType<typeof readDir>[number]): Publ
     rank: [data.rank, data.impactFactor && `IF ${data.impactFactor}`].filter(Boolean).join(", "),
     format: data.format ?? "",
     award: data.award ?? "",
-    topics: allTopics.filter((topic) => data.topics?.includes(topic.id)),
+    topics: work.topics.filter((topic) => data.topics?.includes(topic.id)),
     bibtex,
   };
 }

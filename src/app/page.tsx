@@ -51,18 +51,13 @@ export default function Home() {
         <section className="section">
           <div className="section-head">
             <h2 className="title">Latest publications</h2>
-            {work.topicGroups.map((group) => (
-              <div key={group.label} className={styles.topics}>
-                <h3>{group.label}</h3>
-                <ul>
-                  {group.topics.map((topic) => (
-                    <li key={topic.id}>
-                      <Link href={`${work.path}?topic=${topic.id}`}>{topic.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <ul className={styles.topics}>
+              {work.topics.map((topic) => (
+                <li key={topic.id}>
+                  <Link href={`${work.path}?topic=${topic.id}`}>{topic.label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             {latest.map((paper) => (

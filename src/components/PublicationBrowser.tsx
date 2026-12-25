@@ -41,22 +41,22 @@ type Props = {
   title: string;
   description: string;
   publications: Publication[];
-  topicGroups: { label: string; topics: Topic[] }[];
+  topics: Topic[];
 };
 
-export function PublicationBrowser({ title, description, publications, topicGroups }: Props) {
+export function PublicationBrowser({ title, description, publications, topics }: Props) {
   const [filters, setFilters] = useState(EMPTY);
 
   // Filters live in the address bar, so a filtered view can be shared as a link.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const known = topicGroups.flatMap((group) => group.topics.map((topic) => topic.id));
+    const known = topics.map((topic) => topic.id);
     setFilters({
       topics: params.getAll("topic").filter((id) => known.includes(id)),
       type: params.get("type") ?? "",
       query: params.get("q") ?? "",
     });
-  }, [topicGroups]);
+  }, [topics]);
 
   const update = (change: Partial<Filters>) => {
     const next = { ...filters, ...change };
@@ -91,29 +91,27 @@ export function PublicationBrowser({ title, description, publications, topicGrou
       </header>
 
       <div className={styles.filters}>
-        {topicGroups.map((group) => (
-          <div key={group.label} className={styles.row} role="group" aria-label={group.label}>
-            <p className={styles.label}>{group.label}</p>
-            <div className={styles.topics}>
-              {group.topics.map(({ id, label }) => {
-                const selected = filters.topics.includes(id);
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={styles.topic}
-                    aria-pressed={selected}
-                    // Off when no paper in the current list has it, so a click never ends in an empty page.
-                    disabled={!selected && !visible.some((paper) => hasTopic(paper, id))}
-                    onClick={() => toggleTopic(id)}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+        <div className={styles.row}>
+          <p className={styles.label}>Topics</p>
+          <div className={styles.topics} role="group" aria-label="Topics">
+            {topics.map(({ id, label }) => {
+              const selected = filters.topics.includes(id);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className={styles.topic}
+                  aria-pressed={selected}
+                  // Off when no paper in the current list has it, so a click never ends in an empty page.
+                  disabled={!selected && !visible.some((paper) => hasTopic(paper, id))}
+                  onClick={() => toggleTopic(id)}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
-        ))}
+        </div>
 
         <div className={styles.row}>
           <p className={styles.label}>Published in</p>
